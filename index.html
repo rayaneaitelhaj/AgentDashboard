@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GX3">
+    <meta name="keywords" content="GX3">
+    <meta name="author" content="GX3">
+    <link rel="icon" href="assets/images/icon3.png" type="image/x-icon" />
+    <link rel="shortcut icon" href="../assets/images/logo.png" type="image/x-icon" />
+    <title>GX3 - Dashboard</title>
+    <!-- Google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link id="rtl-link" rel="stylesheet" type="text/css" href="../assets/css/vendors/bootstrap.css">
+    <!-- Remixicon CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/remixicon.css">
+    <!-- Iconsax CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/iconsax.css" />
+    <!-- Animation CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/aos.css">
+    <!-- Swiper Slider CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/swiper-bundle.min.css" />
+    <!-- Tailwind CSS for Popup -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Style CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/style.css">
+    <!-- React and Babel -->
+    <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: #e2e8f0;
+            background-image: url(assets/images/home/home-bg.png);
+            background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a, #1e293b);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            min-height: 100vh;
+        }
+        .logo {
+            max-height: 40px;
+            max-width: 40px;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: box-shadow 0.3s ease;
+        }
+        .glass-effect:hover {
+            box-shadow: 0 6px 16px rgba(0, 196, 180, 0.15);
+        }
+        .text-accent {
+            color: #34d399;
+        }
+        .btn-theme {
+            background: #34d399;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(52, 211, 153, 0.2);
+            color: #fff !important;
+        }
+        .btn-theme:hover {
+            background: #2cc088;
+            box-shadow: 0 4px 12px rgba(52, 211, 153, 0.3);
+        }
+        .btn-theme span {
+            color: #fff !important;
+        }
+        .btn-outline-light, .btn-outline-danger {
+            border-radius: 8px;
+            padding: 8px;
+            min-width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-light:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #e2e8f0;
+        }
+        .btn-outline-danger:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+        }
+        .nav-link.active {
+            background: rgba(52, 211, 153, 0.1);
+            border-left: 3px solid #34d399;
+            color: #34d399 !important;
+        }
+        .nav-link:hover {
+            color: #34d399 !important;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .navbar-nav .nav-link {
+            color: #e2e8f0 !important;
+            font-weight: 500;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+            color: #34d399 !important;
+            background: rgba(52, 211, 153, 0.1);
+            border-radius: 8px;
+        }
+        .table-container {
+            position: relative;
+            max-height: 500px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .table-container table {
+            width: 100%;
+            table-layout: auto;
+        }
+        .table-container thead th {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 1;
+            color: #34d399;
+            font-weight: 600;
+            padding: 12px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            white-space: nowrap;
+        }
+        .table-container tbody tr {
+            transition: background 0.3s ease;
+        }
+        .table-container tbody tr:hover {
+            background: rgba(52, 211, 153, 0.05) !important;
+        }
+        .table-container td {
+            white-space: normal;
+            word-wrap: break-word;
+            max-width: 100px;
+            vertical-align: middle;
+            padding: 12px 6px;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+        }
+        .table-container td:nth-child(2),
+        .table-container td:nth-child(5) {
+            white-space: nowrap;
+        }
+        .table-container td:nth-child(8) {
+            max-width: 120px;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+        .table-container .btn-sm {
+            padding: 6px;
+            font-size: 0.9rem;
+        }
+        .status-active {
+            color: #34d399;
+            font-weight: 600;
+        }
+        .status-toggle {
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .status-toggle.active {
+            background: rgba(52, 211, 153, 0.2);
+            color: #34d399;
+        }
+        .status-toggle.inactive {
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+        }
+        .status-toggle:hover {
+            opacity: 0.9;
+        }
+        [class*="ri-"] {
+            font-size: 16px;
+            color: #e2e8f0;
+            transition: color 0.3s ease;
+        }
+        .btn-outline-light:hover [class*="ri-"],
+        .btn-outline-danger:hover [class*="ri-"] {
+            color: #34d399;
+        }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            perspective: 1000px;
+        }
+        .stat-card h4 {
+            color: #34d399;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .stat-card p {
+            color: #e2e8f0;
+            font-size: 0.9rem;
+        }
+        .create-agent-btn {
+            transition: transform 0.3s ease;
+        }
+        .custom-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .custom-popup.show {
+            display: flex;
+        }
+        .popup-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            color: #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        .popup-content h4 {
+            color: #34d399;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .popup-content p {
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        .popup-content .btn-theme {
+            margin: 0 auto;
+            display: block;
+            width: 120px;
+        }
+        /* Footer Styles */
+        footer {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+        .footer-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        .footer-main {
+            flex: 1;
+            min-width: 200px;
+        }
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .footer-links li a {
+            color: #e2e8f0;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        .footer-links li a:hover {
+            color: #34d399;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .social-links img {
+            width: 24px;
+            height: 24px;
+            filter: invert(92%) sepia(12%) saturate(203%) hue-rotate(174deg) brightness(103%) contrast(92%);
+            transition: filter 0.3s ease;
+        }
+        .social-links img:hover {
+            filter: invert(71%) sepia(47%) saturate(1352%) hue-rotate(128deg) brightness(95%) contrast(91%);
+        }
+        .footer-copyright {
+            text-align: center;
+            margin-top: 20px;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+        .footer-copyright h4 {
+            margin: 0;
+            font-weight: 400;
+        }
+        @media (max-width: 768px) {
+            .table-container td {
+                max-width: 60px;
+                font-size: 0.85rem;
+                padding: 8px 4px;
+            }
+            .table-container td:nth-child(8) {
+                max-width: 100px;
+                gap: 4px;
+            }
+            .table-container .btn-sm {
+                padding: 4px;
+                font-size: 0.85rem;
+            }
+            .navbar-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .footer-row {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .footer-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .social-links {
+                justify-content: center;
+            }
+        }
+        /* Styles for Edit Popup */
+        .edit-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .edit-popup-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            color: #d1d5db;
+        }
+        .edit-popup-content h2 {
+            color: #34d399;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .edit-popup-content label {
+            display: block;
+            color: #9ca3af;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .edit-popup-content input[type="checkbox"],
+        .edit-popup-content input[type="radio"] {
+            accent-color: #34d399;
+            background: #2a3447;
+            border: 1px solid #4b5563;
+        }
+        .edit-popup-content .checkbox-icon {
+            transition: color 0.3s ease;
+            margin-right: 8px;
+        }
+        .edit-popup-content input[type="checkbox"]:checked ~ .checkbox-icon {
+            color: #34d399;
+        }
+        .edit-popup-content button {
+            transition: all 0.3s ease;
+        }
+        .edit-popup-content .error-message {
+            color: #f87171;
+            font-size: 0.875rem;
+            margin-bottom: 16px;
+        }
+        /* Chat Input Styles */
+        .chat-input-container {
+            position: relative;
+            max-width: 500px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .chat-input-container input {
+            padding-left: 40px;
+        }
+        .chat-input-container .ri-send-plane-line {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #34d399;
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Popup HTML for Notifications -->
+    <div class="custom-popup" id="customPopup">
+        <div class="popup-content">
+            <h4>Notification</h4>
+            <p id="popupMessage"></p>
+            <button class="btn btn-theme" onclick="closePopup()">OK</button>
+        </div>
+    </div>
+    <!-- Header Start -->
+    <header class="glass-effect mb-4 py-3">
+        <button class="navbar-toggler d-xl-none d-inline navbar-menu-button" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#primaryMenu">
+            <span class="navbar-toggler-icon">
+                <i class="iconsax" data-icon="text-align-justify"></i>
+            </span>
+        </button>
+        <a href="index.html">
+            <img src="../assets/images/icon3.png" class="img-fluid logo" alt="logo">
+        </a>
+        <nav class="header-nav-middle">
+            <div class="main-nav navbar navbar-expand-xl navbar-light navbar-sticky">
+                <div class="offcanvas offcanvas-collapse order-xl-2" id="primaryMenu">
+                    <div class="offcanvas-header navbar-shadow">
+                        <h5 class="mb-0">Back</h5>
+                        <button class="btn-close lead" type="button" data-bs-dismiss="offcanvas"
+                            aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html">Home</a>
+                            </li>
+                            <li class="nav-item active">
+                                <a class="nav-link" href="/app">App</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="javascript:void(0)"
+                                    data-bs-toggle="dropdown">Documentation</a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item" href="404.html">404</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="login.html">Login</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="service.html">Tokenomics</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div id="wallet-connect-header"></div>
+    </header>
+    <!-- Header End -->
+
+    <!-- Main Dashboard Content -->
+    <section class="section-b-space">
+        <div class="container">
+            <div id="root"></div>
+        </div>
+    </section>
+
+    <!-- Footer Section Start -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand Section -->
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <img src="../assets/images/icon3.png" class="img-fluid logo" alt="GX3 Logo">
+                    </a>
+                    <p class="footer-description">
+                        GX3 - Empowering AI innovation with cutting-edge agent management.
+                    </p>
+                    <ul class="social-links">
+                        <li>
+                            <a href="https://t.me/megabot" aria-label="Telegram">
+                                <img src="../assets/svg/social/telegram.svg" class="img-fluid" alt="Telegram">
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://twitter.com/gx3" aria-label="Twitter">
+                                <img src="../assets/svg/social/twitter.svg" class="img-fluid" alt="Twitter">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Navigation Links -->
+                <div class="footer-links-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="/app">Dashboard</a></li>
+                        <li><a href="404.html">Documentation</a></li>
+                        <li><a href="/how-to-use">How to Use</a></li>
+                        <li><a href="/explore">Explore (Coming Soon)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Copyright -->
+            <div class="footer-copyright">
+                <p>© 2025 GX3. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Section End -->
+
+    <!-- Tap To Top Button Start -->
+    <div class="tap-to-top-box hide">
+        <button class="tap-to-top-button"><i class="iconsax" data-icon="chevron-up"></i></button>
+    </div>
+    <!-- Tap To Top Button End -->
+
+    <!-- Custom Cursor Start -->
+    <div id="cursor"></div>
+    <div id="cursor-border"></div>
+    <!-- Custom Cursor End -->
+
+    <!-- React Component for Dashboard -->
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Function to show custom notification popup
+        const showPopup = (message) => {
+            const popup = document.getElementById('customPopup');
+            const popupMessage = document.getElementById('popupMessage');
+            popupMessage.textContent = message;
+            popup.classList.add('show');
+        };
+
+        // Function to close custom notification popup
+        window.closePopup = () => {
+            const popup = document.getElementById('customPopup');
+            popup.classList.remove('show');
+        };
+
+        // Tool definitions by category
+        const toolsByCategory = {
+            Blockchain: [
+                { id: 'walletIntegration', name: 'Wallet Integration', icon: '🔗' },
+                { id: 'transactionMonitoring', name: 'Transaction Monitoring', icon: '📡' },
+                { id: 'blockchainQuery', name: 'Blockchain Query', icon: '🔍' },
+                { id: 'contractDeploy', name: 'Contract Deploy', icon: '🛠️' },
+                { id: 'contractAudit', name: 'Contract Audit', icon: '🔒' },
+                { id: 'tokenMinting', name: 'Token Minting', icon: '💰' },
+            ],
+            Math: [
+                { id: 'equationSolver', name: 'Equation Solver', icon: '🧮' },
+                { id: 'statisticalAnalysis', name: 'Statistical Analysis', icon: '📊' },
+                { id: 'predictiveAnalytics', name: 'Predictive Analytics', icon: '📈' },
+                { id: 'optimizationAlgorithms', name: 'Optimization Algorithms', icon: '⚙️' },
+            ],
+            Science: [
+                { id: 'dataSimulation', name: 'Data Simulation', icon: '🧪' },
+                { id: 'chemicalAnalysis', name: 'Chemical Analysis', icon: '⚗️' },
+                { id: 'predictiveAnalytics', name: 'Predictive Analytics', icon: '📈' },
+                { id: 'imageRecognition', name: 'Image Recognition', icon: '🖼️' },
+            ],
+            Finance: [
+                { id: 'marketAnalysis', name: 'Market Analysis', icon: '📉' },
+                { id: 'riskAssessment', name: 'Risk Assessment', icon: '⚠️' },
+                { id: 'predictiveAnalytics', name: 'Predictive Analytics', icon: '📈' },
+                { id: 'transactionMonitoring', name: 'Transaction Monitoring', icon: '📡' },
+            ],
+            Gaming: [
+                { id: 'gameStateAnalysis', name: 'Game State Analysis', icon: '🎲' },
+                { id: 'aiOpponent', name: 'AI Opponent', icon: '🤖' },
+                { id: 'proceduralGeneration', name: 'Procedural Generation', icon: '🎮' },
+                { id: 'imageRecognition', name: 'Image Recognition', icon: '🖼️' },
+            ],
+            Other: [
+                { id: 'naturalLanguageProcessing', name: 'Natural Language Processing', icon: '✨' },
+                { id: 'automationWorkflows', name: 'Automation Workflows', icon: '🤖' },
+                { id: 'imageRecognition', name: 'Image Recognition', icon: '🖼️' },
+                { id: 'predictiveAnalytics', name: 'Predictive Analytics', icon: '📈' },
+            ],
+        };
+
+        // Feature definitions by category
+        const featuresByCategory = {
+            Blockchain: [
+                { id: 'decentralizedIdentity', name: 'Decentralized Identity', icon: '🆔' },
+                { id: 'smartContractExecution', name: 'Smart Contract Execution', icon: '📜' },
+                { id: 'tokenomicsAnalysis', name: 'Tokenomics Analysis', icon: '💸' },
+            ],
+            Math: [
+                { id: 'graphTheory', name: 'Graph Theory', icon: '📐' },
+                { id: 'numericalSimulation', name: 'Numerical Simulation', icon: '🔢' },
+                { id: 'algorithmOptimization', name: 'Algorithm Optimization', icon: '🔧' },
+            ],
+            Science: [
+                { id: 'experimentTracking', name: 'Experiment Tracking', icon: '📋' },
+                { id: 'molecularModeling', name: 'Molecular Modeling', icon: '🧬' },
+                { id: 'dataVisualization', name: 'Data Visualization', icon: '📊' },
+            ],
+            Finance: [
+                { id: 'portfolioOptimization', name: 'Portfolio Optimization', icon: '💼' },
+                { id: 'fraudDetection', name: 'Fraud Detection', icon: '🕵️' },
+                { id: 'financialForecasting', name: 'Financial Forecasting', icon: '📅' },
+            ],
+            Gaming: [
+                { id: 'playerBehaviorAnalysis', name: 'Player Behavior Analysis', icon: '🎮' },
+                { id: 'gameBalancing', name: 'Game Balancing', icon: '⚖️' },
+                { id: 'realtimeRendering', name: 'Real-time Rendering', icon: '🖥️' },
+            ],
+            Other: [
+                { id: 'sentimentAnalysis', name: 'Sentiment Analysis', icon: '😊' },
+                { id: 'workflowAutomation', name: 'Workflow Automation', icon: '⚙️' },
+                { id: 'customApiIntegration', name: 'Custom API Integration', icon: '🔌' },
+            ],
+        };
+
+        // All available tools and features (flattened, unique)
+        const allTools = Array.from(new Map(
+            Object.values(toolsByCategory).flat().map(tool => [tool.id, tool])
+        ).values());
+        const allFeatures = Array.from(new Map(
+            Object.values(featuresByCategory).flat().map(feature => [feature.id, feature])
+        ).values());
+
+        // Wallet Connection Component
+        const WalletConnect = ({ setRedirect }) => {
+            const [walletAddress, setWalletAddress] = useState(localStorage.getItem('walletAddress') || '');
+
+            const disconnectWallet = () => {
+                setWalletAddress('');
+                localStorage.removeItem('walletAddress');
+                setRedirect(true);
+            };
+
+            const shortenAddress = (address) => {
+                if (!address) return '';
+                return `${address.slice(0, 6)}...${address.slice(-4)}`;
+            };
+
+            useEffect(() => {
+                if (window.ethereum) {
+                    window.ethereum.on('accountsChanged', (accounts) => {
+                        if (accounts.length > 0) {
+                            setWalletAddress(accounts[0]);
+                            localStorage.setItem('walletAddress', accounts[0]);
+                        } else {
+                            disconnectWallet();
+                        }
+                    });
+                }
+            }, []);
+
+            return (
+                <div className="d-sm-inline-block d-none">
+                    {walletAddress ? (
+                        <div className="d-flex align-items-center">
+                            <span className="text-white me-2">{shortenAddress(walletAddress)}</span>
+                            <a onClick={disconnectWallet} data-cursor="pointer" className="btn btn-theme">
+                                <span>Disconnect</span>
+                            </a>
+                        </div>
+                    ) : (
+                        <a data-cursor="pointer" href="login.html" className="btn btn-theme">
+                            <span>Connect Wallet</span>
+                        </a>
+                    )}
+                </div>
+            );
+        };
+
+        // Chat Input Component
+        const ChatInput = () => {
+            const [message, setMessage] = useState('');
+
+            const handleKeyPress = (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (message.trim()) {
+                        // Replace with actual message sending logic (e.g., API call)
+                        showPopup(`Message sent: ${message}`);
+                        setMessage('');
+                        //e.target.focus(); // Keep focus on input
+                    }
+                }
+            };
+
+            return (
+                <div className="chat-input-container glass-effect">
+                    <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Type your message..."
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        onKeyPress={handleKeyPress}
+                        style={{ background: 'rgba(255, 255, 255, 0.05)', border: 'none', color: '#fff' }}
+                    />
+                    <i className="ri-send-plane-line"></i>
+                </div>
+            );
+        };
+
+        // Edit Agent Popup Component
+        const EditAgentPopup = ({ agent, gpus, onClose, onSave }) => {
+            const [selectedGpuId, setSelectedGpuId] = useState(agent.gpuId);
+            const [selectedTools, setSelectedTools] = useState([]);
+            const [selectedFeatures, setSelectedFeatures] = useState([]);
+            const [error, setError] = useState('');
+
+            useEffect(() => {
+                try {
+                    const toolsArray = agent.tools ? JSON.parse(agent.tools) : [];
+                    const featuresArray = agent.features ? JSON.parse(agent.features) : [];
+                    setSelectedTools(toolsArray);
+                    setSelectedFeatures(featuresArray);
+                } catch (err) {
+                    console.error('Error parsing agent tools/features:', err);
+                    setError('Invalid tools or features data');
+                }
+            }, [agent]);
+
+            const handleGpuChange = (e) => {
+                const newGpuId = parseInt(e.target.value);
+                console.log('Selected GPU ID:', newGpuId, 'Type:', typeof newGpuId);
+                setSelectedGpuId(newGpuId);
+            };
+
+            const handleToolChange = (toolName, checked) => {
+                const newTools = checked
+                    ? [...selectedTools, toolName]
+                    : selectedTools.filter(t => t !== toolName);
+                const totalItems = newTools.length + selectedFeatures.length;
+                if (totalItems > 3) {
+                    setError('You can select up to 3 tools and features combined.');
+                    return;
+                }
+                setError('');
+                setSelectedTools(newTools);
+            };
+
+            const handleFeatureChange = (featureName, checked) => {
+                const newFeatures = checked
+                    ? [...selectedFeatures, featureName]
+                    : selectedFeatures.filter(f => f !== featureName);
+                const totalItems = selectedTools.length + newFeatures.length;
+                if (totalItems > 3) {
+                    setError('You can select up to 3 tools and features combined.');
+                    return;
+                }
+                setError('');
+                setSelectedFeatures(newFeatures);
+            };
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if (!selectedGpuId) {
+                    setError('Please select a GPU.');
+                    return;
+                }
+                const updatedAgent = {
+                    ...agent,
+                    gpuId: selectedGpuId,
+                    tools: JSON.stringify(selectedTools),
+                    features: JSON.stringify(selectedFeatures),
+                };
+                console.log('Submitting Updated Agent:', updatedAgent);
+                onSave(updatedAgent);
+            };
+
+            const category = agent.category || 'Other';
+            const categoryTools = toolsByCategory[category] || [];
+            const categoryToolIds = categoryTools.map(tool => tool.id);
+            const otherTools = allTools.filter(tool => !categoryToolIds.includes(tool.id));
+            const sortedTools = [...categoryTools, ...otherTools];
+
+            const categoryFeatures = featuresByCategory[category] || [];
+            const categoryFeatureIds = categoryFeatures.map(feature => feature.id);
+            const otherFeatures = allFeatures.filter(feature => !categoryFeatureIds.includes(feature.id));
+            const sortedFeatures = [...categoryFeatures, ...otherFeatures];
+
+            console.log('Rendering Edit Popup - GPUs:', gpus, 'Selected GPU ID:', selectedGpuId);
+
+            return (
+                <div className="edit-popup">
+                    <div className="edit-popup-content">
+                        <h2>Edit Agent: {agent.name}</h2>
+                        {error && <div className="error-message">{error}</div>}
+                        <form onSubmit={handleSubmit} className="space-y-6">
+                            <div>
+                                <label className="mb-2">Select GPU</label>
+                                <select
+                                    value={selectedGpuId || ''}
+                                    onChange={handleGpuChange}
+                                    className="w-full bg-[#2a3447] text-[#d1d5db] border border-[#4b5563] rounded-lg p-2"
+                                >
+                                    <option value="">Select a GPU</option>
+                                    {gpus.map(gpu => (
+                                        <option key={gpu.id} value={gpu.id}>
+                                            {gpu.name} (Max Agents: {gpu.maxAgents})
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                            <div>
+                                <label className="mb-2">Select Tools (Max 3 combined with Features)</label>
+                                <div className="space-y-2">
+                                    {sortedTools.map(tool => (
+                                        <div key={tool.id} className="flex items-center space-x-2">
+                                            <input
+                                                type="checkbox"
+                                                id={tool.id}
+                                                name="tools"
+                                                value={tool.name}
+                                                checked={selectedTools.includes(tool.name)}
+                                                onChange={(e) => handleToolChange(tool.name, e.target.checked)}
+                                                className="text-[#34d399]"
+                                            />
+                                            <span className="checkbox-icon">{tool.icon}</span>
+                                            <label htmlFor={tool.id} className="text-[#d1d5db]">{tool.name}</label>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                            <div>
+                                <label className="mb-2">Select Features (Max 3 combined with Tools)</label>
+                                <div className="space-y-2">
+                                    {sortedFeatures.map(feature => (
+                                        <div key={feature.id} className="flex items-center space-x-2">
+                                            <input
+                                                type="checkbox"
+                                                id={feature.id}
+                                                name="features"
+                                                value={feature.name}
+                                                checked={selectedFeatures.includes(feature.name)}
+                                                onChange={(e) => handleFeatureChange(feature.name, e.target.checked)}
+                                                className="text-[#34d399]"
+                                            />
+                                            <span className="checkbox-icon">{feature.icon}</span>
+                                            <label htmlFor={feature.id} className="text-[#d1d5db]">{feature.name}</label>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                            <div className="flex justify-end space-x-4">
+                                <button
+                                    type="button"
+                                    onClick={onClose}
+                                    className="bg-[#2a3447] hover:bg-[#3a4457] text-[#9ca3af] font-medium py-2 px-6 rounded-lg"
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    className="bg-[#34d399] hover:bg-[#2cc088] text-white font-medium py-2 px-6 rounded-lg"
+                                >
+                                    Save
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            );
+        };
+
+        // Dashboard Component
+        const Dashboard = () => {
+            const [agents, setAgents] = useState([]);
+            const [gpus, setGpus] = useState([]);
+            const [loading, setLoading] = useState(true);
+            const [error, setError] = useState(null);
+            const [redirect, setRedirect] = useState(false);
+            const [editingAgent, setEditingAgent] = useState(null);
+            const walletAddress = localStorage.getItem('walletAddress') || '';
+
+            useEffect(() => {
+                if (!walletAddress) {
+                    setRedirect(true);
+                    return;
+                }
+                fetchAgents();
+                fetchGpus();
+            }, []);
+
+            useEffect(() => {
+                if (redirect) {
+                    window.location.href = '/connect-wallet';
+                }
+            }, [redirect]);
+
+            const fetchAgents = async () => {
+                try {
+                    setLoading(true);
+                    const response = await fetch(`/api/agents?walletAddress=${walletAddress}`);
+                    if (!response.ok) throw new Error('Failed to fetch agents');
+                    const data = await response.json();
+                    console.log('Fetched Agents:', data);
+                    setAgents(data);
+                } catch (err) {
+                    setError(err.message);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const fetchGpus = async () => {
+                try {
+                    const response = await fetch(`/api/gpus?walletAddress=${walletAddress}`);
+                    if (!response.ok) throw new Error('Failed to fetch GPUs');
+                    const data = await response.json();
+                    console.log('Fetched GPUs:', data);
+                    setGpus(data);
+                } catch (err) {
+                    console.error('Error fetching GPUs:', err);
+                    showPopup(`Error: ${err.message}`);
+                }
+            };
+
+            const handleUpgradeGPU = async (agentId) => {
+                const agent = agents.find(a => a.id === agentId);
+                if (!agent) return;
+
+                if (agent.gpuLevel >= 5) {
+                    showPopup("Max GPU level reached!");
+                    return;
+                }
+
+                const updatedAgent = { ...agent, gpuLevel: agent.gpuLevel + 1 };
+                try {
+                    const response = await fetch(`/api/agents/${agentId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(updatedAgent),
+                    });
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'Failed to upgrade GPU');
+                    }
+                    showPopup(`GPU upgraded to Level ${updatedAgent.gpuLevel} for ${agent.name}!`);
+                    await fetchAgents();
+                } catch (err) {
+                    showPopup(`Error: ${err.message}`);
+                    setError(err.message);
+                }
+            };
+
+            const handleEditAgent = (agentId) => {
+                const agent = agents.find(a => a.id === agentId);
+                if (agent) {
+                    console.log('Opening Edit Popup for Agent:', agent);
+                    setEditingAgent(agent);
+                }
+            };
+
+            const handleSaveAgent = async (updatedAgent) => {
+                try {
+                    const response = await fetch(`/api/agents/${updatedAgent.id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(updatedAgent),
+                    });
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        console.log('PUT Error Response:', errorData);
+                        throw new Error(errorData.error || 'Failed to update agent');
+                    }
+                    showPopup(`Agent ${updatedAgent.name} updated successfully!`);
+                    setEditingAgent(null);
+                    await fetchAgents();
+                } catch (err) {
+                    console.error('Error saving agent:', err);
+                    showPopup(`Error: ${err.message}`);
+                    setError(err.message);
+                }
+            };
+
+            const handleDeleteAgent = async (agentId) => {
+                try {
+                    const response = await fetch(`/api/agents/${agentId}`, {
+                        method: 'DELETE',
+                    });
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'Failed to delete agent');
+                    }
+                    showPopup(`Agent with ID ${agentId} deleted!`);
+                    await fetchAgents();
+                } catch (err) {
+                    showPopup(`Error: ${err.message}`);
+                    setError(err.message);
+                }
+            };
+
+            const handleToggleStatus = async (agentId) => {
+                const agent = agents.find(a => a.id === agentId);
+                if (!agent) return;
+
+                const newStatus = agent.status === 'Active' ? 'Inactive' : 'Active';
+                const updatedAgent = { ...agent, status: newStatus };
+                console.log('Sending Updated Agent:', updatedAgent);
+
+                try {
+                    const response = await fetch(`/api/agents/${agentId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(updatedAgent),
+                    });
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'Failed to update status');
+                    }
+                    showPopup(`Agent ${agent.name} is now ${newStatus}!`);
+                    await fetchAgents();
+                } catch (err) {
+                    showPopup(`Error: ${err.message}`);
+                    setError(err.message);
+                }
+            };
+
+            const parseAndJoin = (jsonString) => {
+                try {
+                    if (!jsonString || typeof jsonString !== 'string') return 'None';
+                    const parsed = JSON.parse(jsonString);
+                    return Array.isArray(parsed) && parsed.length > 0 ? parsed.join(', ') : 'None';
+                } catch (err) {
+                    console.error('Error parsing JSON:', err.message);
+                    return 'None';
+                }
+            };
+
+            if (loading) return <div className="text-center text-white py-5">Loading...</div>;
+            if (error) return <div className="text-center text-danger py-5">Error: {error}</div>;
+
+            return (
+                <div className="row">
+                    <div className="col-lg-3 col-md-4 mb-4" data-aos="fade-right" data-aos-duration="1000">
+                        <div className="service-box glass-effect h-100 p-4">
+                            <div className="service-content">
+                                <h3 className="text-accent mb-4" style={{ fontWeight: 700 }}>
+                                    GX3 Hub
+                                </h3>
+                                <ul className="navbar-nav mt-4">
+                                    <li className="nav-item active">
+                                        <a className="nav-link d-flex align-items-center text-white" href="/app">
+                                            <i className="ri-user-line rotate-effect me-2"></i> My Agents
+                                        </a>
+                                    </li>
+                                    <li className="nav-item">
+                                        <a className="nav-link d-flex align-items-center text-white" href="/create-agent">
+                                            <i className="ri-add-circle-line rotate-effect me-2"></i> Create Agent
+                                        </a>
+                                    </li>
+                                    <li className="nav-item">
+                                        <a className="nav-link d-flex align-items-center text-white" href="/gpu">
+                                            <i className="ri-cpu-line rotate-effect me-2"></i> GPU
+                                        </a>
+                                    </li>
+                                    <li className="nav-item">
+                                        <a className="nav-link d-flex align-items-center text-white" href="/storage">
+                                            <i className="ri-hard-drive-line rotate-effect me-2"></i> Storage
+                                        </a>
+                                    </li>
+                                    <li className="nav-item">
+                                        <a className="nav-link d-flex align-items-center text-white" href="/playground">
+                                            <i className="ri-gamepad-line rotate-effect me-2"></i> Playground
+                                        </a>
+                                    </li>
+                                    <li className="nav-item mt-4">
+                                        <h5 className="text-white mb-3" style={{ fontWeight: 600 }}>Resources</h5>
+                                    </li>
+                                    <li className="nav-item">
+                                        <a className="nav-link d-flex align-items-center text-white" href="/explore">
+                                            <i className="ri-book-line rotate-effect me-2"></i> Explore (Coming Soon)
+                                        </a>
+                                    </li>
+                                    <li className="nav-item">
+                                        <a className="nav-link d-flex align-items-center text-white" href="/how-to-use">
+                                            <i className="ri-information-line rotate-effect me-2"></i> How to Use
+                                        </a>
+                                    </li>
+                                </ul>
+                                <div className="mt-auto text-white text-opacity-75 text-xs">
+                                    AI Agents Platform v1.0
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="col-lg-9 col-md-8">
+                        <div className="mb-5" data-aos="fade-down" data-aos-duration="1000">
+                            <h2 className="text-accent" style={{ fontWeight: 900 }}>GX3 Agents</h2>
+                            <p className="text-white text-opacity-75">Create and manage your AI agents powered by our new framework.</p>
+                        </div>
+                        <div className="row mb-5" data-aos="fade-up" data-aos-duration="1000">
+                            <div className="col-md-4 mb-4">
+                                <div className="stat-card tilt-effect">
+                                    <h4>{agents.length}</h4>
+                                    <p>Total Agents</p>
+                                </div>
+                            </div>
+                            <div className="col-md-4 mb-4">
+                                <div className="stat-card tilt-effect">
+                                    <h4>{agents.filter(agent => agent.status === 'Active').length}</h4>
+                                    <p>Active Agents</p>
+                                </div>
+                            </div>
+                            <div className="col-md-4 mb-4">
+                                <div className="stat-card tilt-effect">
+                                    <h4>{agents.reduce((total, agent) => total + (agent.gpuLevel || 0), 0)}</h4>
+                                    <p>Total GPU Levels</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="d-flex justify-content-between align-items-center mb-5" data-aos="fade-up" data-aos-duration="1000">
+                            <a href="/create-agent" data-cursor="pointer" className="btn btn-theme create-agent-btn">
+                                <span>Create Agent</span>
+                            </a>
+                            <div className="position-relative" style={{ maxWidth: '300px', width: '100%' }}>
+                                <input
+                                    type="text"
+                                    className="form-control ps-5 glass-effect"
+                                    placeholder="Search Agent..."
+                                    style={{ background: 'rgba(255, 255, 255, 0.05)', border: 'none', color: '#fff' }}
+                                    onKeyPress={(e) => {
+                                        if (e.key === 'Enter') {
+                                            e.preventDefault();
+                                            console.log('Search query:', e.target.value);
+                                        }
+                                    }}
+                                />
+                                <i className="ri-search-line position-absolute" style={{ left: '15px', top: '50%', transform: 'translateY(-50%)', color: '#34d399' }}></i>
+                            </div>
+                        </div>
+                        <div className="service-box glass-effect p-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                            <div className="service-content">
+                                <h3 className="text-accent mb-4" style={{ fontWeight: 700 }}>
+                                    My Agents
+                                </h3>
+                                {agents.length === 0 ? (
+                                    <p className="text-white text-opacity-75 text-center py-5">No agents found</p>
+                                ) : (
+                                    <div className="table-container">
+                                        <table className="table table-borderless text-white">
+                                            <thead>
+                                                <tr>
+                                                    <th className="py-3 px-3">Image</th>
+                                                    <th className="py-3 px-3">Agent ID</th>
+                                                    <th className="py-3 px-3">Name</th>
+                                                    <th className="py-3 px-3">Model</th>
+                                                    <th className="py-3 px-3">Status</th>
+                                                    <th className="py-3 px-3">Tools</th>
+                                                    <th className="py-3 px-3">Features</th>
+                                                    <th className="py-3 px-3">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {agents.map((agent, index) => (
+                                                    <tr
+                                                        key={agent.id}
+                                                        className="border-bottom border-white border-opacity-10"
+                                                        style={{ background: index % 2 === 0 ? 'rgba(255, 255, 255, 0.02)' : 'transparent' }}
+                                                        data-aos="fade-up"
+                                                        data-aos-duration="1000"
+                                                        data-aos-delay={index * 100}
+                                                    >
+                                                        <td className="py-3 px-3">
+                                                            <img
+                                                                src={agent.imagePath ? `/Uploads/${agent.imagePath}` : 'https://via.placeholder.com/40'}
+                                                                alt={agent.name}
+                                                                className="rounded"
+                                                                style={{ width: '40px', height: '40px', objectFit: 'cover', border: '1px solid rgba(255, 255, 255, 0.1)' }}
+                                                                onError={(e) => e.target.src = 'https://via.placeholder.com/40'}
+                                                            />
+                                                        </td>
+                                                        <td className="py-3 px-3">{agent.id}</td>
+                                                        <td className="py-3 px-3" style={{ fontWeight: 600 }}>{agent.name}</td>
+                                                        <td className="py-3 px-3">{agent.expertise}</td>
+                                                        <td className="py-3 px-3">
+                                                            <button
+                                                                onClick={() => handleToggleStatus(agent.id)}
+                                                                className={`status-toggle ${agent.status === 'Active' ? 'active' : 'inactive'}`}
+                                                                title={agent.status === 'Active' ? 'Deactivate Agent' : 'Activate Agent'}
+                                                            >
+                                                                {agent.status}
+                                                            </button>
+                                                        </td>
+                                                        <td className="py-3 px-3">
+                                                            {parseAndJoin(agent.tools)}
+                                                        </td>
+                                                        <td className="py-3 px-3">
+                                                            {parseAndJoin(agent.features)}
+                                                        </td>
+                                                        <td className="py-3 px-3 d-flex gap-2">
+                                                            <button
+                                                                onClick={() => handleUpgradeGPU(agent.id)}
+                                                                className="btn btn-theme btn-sm"
+                                                                data-cursor="pointer"
+                                                                title="Upgrade GPU"
+                                                            >
+                                                                <i className="ri-flashlight-line me-1"></i> Upgrade
+                                                            </button>
+                                                            <button
+                                                                onClick={() => handleEditAgent(agent.id)}
+                                                                className="btn btn-outline-light btn-sm"
+                                                                data-cursor="pointer"
+                                                                title="Edit Agent"
+                                                            >
+                                                                <i className="ri-edit-line"></i>
+                                                            </button>
+                                                            <button
+                                                                onClick={() => handleDeleteAgent(agent.id)}
+                                                                className="btn btn-outline-danger btn-sm"
+                                                                data-cursor="pointer"
+                                                                title="Delete Agent"
+                                                            >
+                                                                <i className="ri-delete-bin-line"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                )}
+                            </div>
+                            <ChatInput />
+                        </div>
+                    </div>
+                    {editingAgent && (
+                        <EditAgentPopup
+                            agent={editingAgent}
+                            gpus={gpus}
+                            onClose={() => setEditingAgent(null)}
+                            onSave={handleSaveAgent}
+                        />
+                    )}
+                </div>
+            );
+        };
+
+        // Render WalletConnect in Header
+        const walletRoot = ReactDOM.createRoot(document.getElementById('wallet-connect-header'));
+        walletRoot.render(<WalletConnect setRedirect={(value) => window.location.href = '/connect-wallet'} />);
+
+        // Render Dashboard
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<Dashboard />);
+    </script>
+
+    <!-- Animation Script -->
+    <script>
+        /**=====================
+         Dashboard Animations
+        ==========================**/
+
+        const statCards = document.querySelectorAll(".tilt-effect");
+        let rotationDegree = 60;
+
+        window.addEventListener("scroll", () => {
+            rotationDegree = Math.max(0, 60 - (window.scrollY / window.innerHeight) * 120);
+            statCards.forEach((card) => {
+                card.style.transform = `rotateX(${rotationDegree}deg)`;
+            });
+        });
+
+        window.addEventListener("scroll", () => {
+            const rotationAngle = window.pageYOffset * 0.15;
+            const rotateObjects = document.querySelectorAll(".rotate-effect");
+            rotateObjects.forEach((object) => {
+                object.style.transform = `rotate(${rotationAngle}deg)`;
+            });
+        });
+
+        window.addEventListener("scroll", () => {
+            const shiftAmount = Math.min(window.pageYOffset * 0.05, 50);
+            const createAgentBtn = document.querySelector(".create-agent-btn");
+            if (createAgentBtn) {
+                if (document.getElementsByTagName("html")[0].getAttribute("dir") === 'rtl') {
+                    createAgentBtn.style.transform = `translateX(-${shiftAmount}px)`;
+                } else {
+                    createAgentBtn.style.transform = `translateX(${shiftAmount}px)`;
+                }
+            } else {
+                console.warn('Create Agent button not found');
+            }
+        });
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <!-- Swiper Slider JS -->
+    <script src="../assets/js/swiper-bundle.min.js"></script>
+    <script src="../assets/js/custom-slider.js"></script>
+    <!-- Custom Cursor -->
+    <script src="../assets/js/custom-cursor.js"></script>
+    <!-- AOS Animation -->
+    <script src="../assets/js/aos.js"></script>
+    <script src="../assets/js/custom-aos.js"></script>
+    <!-- Iconsax JS -->
+    <script src="../assets/js/iconsax.js"></script>
+    <!-- Header Sticky JS -->
+    <script src="../assets/js/header_sticky.js"></script>
+    <!-- Theme JS -->
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

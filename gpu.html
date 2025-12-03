@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GX3">
+    <meta name="keywords" content="GX3">
+    <meta name="author" content="GX3">
+    <link rel="icon" href="assets/images/icon3.png" type="image/x-icon" />
+    <link rel="shortcut icon" href="../assets/images/logo.png" type="image/x-icon" />
+    <title>GX3 - GPU Management</title>
+
+    <!-- Google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link id="rtl-link" rel="stylesheet" type="text/css" href="../assets/css/vendors/bootstrap.css">
+
+    <!-- Remixicon CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/remixicon.css">
+
+    <!-- Iconsax CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/iconsax.css" />
+
+    <!-- Animation CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/aos.css">
+
+    <!-- Swiper Slider CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/swiper-bundle.min.css" />
+
+    <!-- Tailwind CSS for Popup -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/style.css">
+
+    <!-- React and Babel -->
+    <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: #e2e8f0;
+            background-image: url(assets/images/home/home-bg.png);
+            background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a, #1e293b);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            min-height: 100vh;
+        }
+        .logo {
+            max-height: 40px;
+            max-width: 40px;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: box-shadow 0.3s ease;
+        }
+        .glass-effect:hover {
+            box-shadow: 0 6px 16px rgba(0, 196, 180, 0.15);
+        }
+        .text-accent {
+            color: #34d399;
+        }
+        .btn-theme {
+            background: #34d399;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(52, 211, 153, 0.2);
+            color: #fff !important;
+        }
+        .btn-theme:hover {
+            background: #2cc088;
+            box-shadow: 0 4px 12px rgba(52, 211, 153, 0.3);
+        }
+        .btn-theme span {
+            color: #fff !important;
+        }
+        .btn-outline-light, .btn-outline-danger {
+            border-radius: 8px;
+            padding: 8px;
+            min-width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-light:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #e2e8f0;
+        }
+        .btn-outline-danger:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+        }
+        .nav-link.active {
+            background: rgba(52, 211, 153, 0.1);
+            border-left: 3px solid #34d399;
+            color: #34d399 !important;
+        }
+        .nav-link:hover {
+            color: #34d399 !important;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .navbar-nav .nav-link {
+            color: #e2e8f0 !important;
+            font-weight: 500;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+            color: #34d399 !important;
+            background: rgba(52, 211, 153, 0.1);
+            border-radius: 8px;
+        }
+        .custom-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .custom-popup.show {
+            display: flex;
+        }
+        .popup-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            color: #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        .popup-content h4 {
+            color: #34d399;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .popup-content p {
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        .popup-content .btn-theme {
+            margin: 0 auto;
+            display: block;
+            width: 120px;
+        }
+        /* GPU Card Styles */
+        .gpu-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .gpu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(52, 211, 153, 0.2);
+            border: 1px solid #34d399;
+        }
+        .gpu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(52, 211, 153, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gpu-card:hover::before {
+            opacity: 1;
+        }
+        .gpu-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .gpu-card:hover .gpu-image {
+            transform: scale(1.05);
+        }
+        .gpu-details {
+            flex: 1;
+        }
+        .gpu-details h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+        .gpu-details p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin: 4px 0;
+        }
+        .gpu-details p strong {
+            color: #e2e8f0;
+        }
+        /* Footer Styles */
+        .footer-section {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 60px 0 30px;
+            color: #e2e8f0;
+            margin-top: 60px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        .footer-brand,
+        .footer-links-section {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .footer-logo .logo {
+            max-height: 50px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+        .footer-logo:hover .logo {
+            transform: scale(1.05);
+        }
+        .footer-description {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            line-height: 1.6;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #34d399;
+            margin-bottom: 20px;
+        }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+        .footer-links li a {
+            color: #e2e8f0;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links li a:hover {
+            color: #34d399;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .social-links img {
+            width: 28px;
+            height: 28px;
+            filter: invert(92%) sepia(12%) saturate(203%) hue-rotate(174deg) brightness(103%) contrast(92%);
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+        .social-links img:hover {
+            filter: invert(71%) sepia(47%) saturate(1352%) hue-rotate(128deg) brightness(95%) contrast(91%);
+            transform: scale(1.1);
+        }
+        .footer-copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+        .footer-copyright p {
+            margin: 0;
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .footer-section {
+                padding: 40px 0 20px;
+            }
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+            .footer-brand,
+            .footer-links-section {
+                text-align: center;
+            }
+            .footer-description {
+                max-width: 100%;
+            }
+            .footer-links {
+                align-items: center;
+            }
+            .social-links {
+                justify-content: center;
+            }
+            .navbar-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .gpu-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .gpu-image {
+                width: 80px;
+                height: 80px;
+            }
+        }
+        @media (max-width: 576px) {
+            .footer-logo .logo {
+                max-height: 40px;
+            }
+            .footer-title {
+                font-size: 1.1rem;
+            }
+            .footer-links li a {
+                font-size: 0.9rem;
+            }
+            .social-links img {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Popup HTML for Notifications -->
+    <div class="custom-popup" id="customPopup">
+        <div class="popup-content">
+            <h4>Notification</h4>
+            <p id="popupMessage"></p>
+            <button class="btn btn-theme" onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <!-- Header Start -->
+    <header class="glass-effect mb-4 py-3">
+        <button class="navbar-toggler d-xl-none d-inline navbar-menu-button" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#primaryMenu">
+            <span class="navbar-toggler-icon">
+                <i class="iconsax" data-icon="text-align-justify"></i>
+            </span>
+        </button>
+        <a href="index.html">
+            <img src="../assets/images/icon3.png" class="img-fluid logo" alt="logo">
+        </a>
+        <nav class="header-nav-middle">
+            <div class="main-nav navbar navbar-expand-xl navbar-light navbar-sticky">
+                <div class="offcanvas offcanvas-collapse order-xl-2" id="primaryMenu">
+                    <div class="offcanvas-header navbar-shadow">
+                        <h5 class="mb-0">Back</h5>
+                        <button class="btn-close lead" type="button" data-bs-dismiss="offcanvas"
+                            aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html">Home</a>
+                            </li>
+                            <li class="nav-item active">
+                                <a class="nav-link" href="/app">App</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="javascript:void(0)"
+                                    data-bs-toggle="dropdown">Documentation</a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item" href="404.html">404</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="login.html">Login</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="service.html">Tokenomics</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div id="wallet-connect-header"></div>
+    </header>
+    <!-- Header End -->
+
+    <!-- Main Content -->
+    <div id="root"></div>
+
+    <!-- Footer Section Start -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Brand Section -->
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <img src="../assets/images/icon3.png" class="img-fluid logo" alt="GX3 Logo">
+                    </a>
+                    <p class="footer-description">
+                        GX3 - Empowering AI innovation with cutting-edge agent management.
+                    </p>
+                    <ul class="social-links">
+                        <li>
+                            <a href="https://t.me/megabot" aria-label="Telegram">
+                                <img src="../assets/svg/social/telegram.svg" class="img-fluid" alt="Telegram">
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://twitter.com/gx3" aria-label="Twitter">
+                                <img src="../assets/svg/social/twitter.svg" class="img-fluid" alt="Twitter">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="footer-links-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="/app">Dashboard</a></li>
+                        <li><a href="404.html">Documentation</a></li>
+                        <li><a href="/how-to-use">How to Use</a></li>
+                        <li><a href="/explore">Explore (Coming Soon)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer-copyright">
+                <p>© 2025 GX3. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Section End -->
+
+    <!-- Tap To Top Button Start -->
+    <div class="tap-to-top-box hide">
+        <button class="tap-to-top-button"><i class="iconsax" data-icon="chevron-up"></i></button>
+    </div>
+    <!-- Tap To Top Button End -->
+
+    <!-- Custom Cursor Start -->
+    <div id="cursor"></div>
+    <div id="cursor-border"></div>
+    <!-- Custom Cursor End -->
+
+    <!-- JavaScript -->
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Function to show custom notification popup
+        const showPopup = (message) => {
+            const popup = document.getElementById('customPopup');
+            const popupMessage = document.getElementById('popupMessage');
+            popupMessage.textContent = message;
+            popup.classList.add('show');
+        };
+
+        // Function to close custom notification popup
+        window.closePopup = () => {
+            const popup = document.getElementById('customPopup');
+            popup.classList.remove('show');
+        };
+
+        // Wallet Connection Component
+        const WalletConnect = ({ setRedirect }) => {
+            const [walletAddress, setWalletAddress] = useState(localStorage.getItem('walletAddress') || '');
+
+            const disconnectWallet = () => {
+                setWalletAddress('');
+                localStorage.removeItem('walletAddress');
+                setRedirect(true);
+            };
+
+            const shortenAddress = (address) => {
+                if (!address) return '';
+                return `${address.slice(0, 6)}...${address.slice(-4)}`;
+            };
+
+            useEffect(() => {
+                if (window.ethereum) {
+                    window.ethereum.on('accountsChanged', (accounts) => {
+                        if (accounts.length > 0) {
+                            setWalletAddress(accounts[0]);
+                            localStorage.setItem('walletAddress', accounts[0]);
+                        } else {
+                            disconnectWallet();
+                        }
+                    });
+                }
+            }, []);
+
+            return (
+                <div className="d-sm-inline-block d-none">
+                    {walletAddress ? (
+                        <div className="d-flex align-items-center">
+                            <span className="text-white me-2">{shortenAddress(walletAddress)}</span>
+                            <a onClick={disconnectWallet} data-cursor="pointer" className="btn btn-theme">
+                                <span>Disconnect</span>
+                            </a>
+                        </div>
+                    ) : (
+                        <a data-cursor="pointer" href="login.html" className="btn btn-theme">
+                            <span>Connect Wallet</span>
+                        </a>
+                    )}
+                </div>
+            );
+        };
+
+        // Render WalletConnect in Header
+        const walletRoot = ReactDOM.createRoot(document.getElementById('wallet-connect-header'));
+        walletRoot.render(<WalletConnect setRedirect={(value) => window.location.href = '/connect-wallet'} />);
+
+        const GPUPage = () => {
+            const [gpus, setGpus] = useState([]);
+            const [loading, setLoading] = useState(true);
+            const [error, setError] = useState(null);
+            const [redirect, setRedirect] = useState(false);
+            const walletAddress = localStorage.getItem('walletAddress') || '';
+
+            useEffect(() => {
+                if (!walletAddress) {
+                    setRedirect(true);
+                    return;
+                }
+                fetchGpus();
+            }, []);
+
+            useEffect(() => {
+                if (redirect) {
+                    window.location.href = '/connect-wallet';
+                }
+            }, [redirect]);
+
+            const fetchGpus = async () => {
+                try {
+                    setLoading(true);
+                    const response = await fetch(`/api/gpus?walletAddress=${walletAddress}`);
+                    if (!response.ok) throw new Error('Failed to fetch GPUs');
+                    const data = await response.json();
+                    setGpus(data);
+                } catch (err) {
+                    setError(err.message);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const handlePurchase = async (gpuId, price) => {
+                if (price === 0) {
+                    showPopup('This GPU is free and should already be available to you.');
+                    return;
+                }
+
+                // Show purchase confirmation
+                if (!confirm(`Are you sure you want to purchase this GPU for $${price.toFixed(2)}?`)) return;
+
+                try {
+                    const response = await fetch('/api/gpus/purchase', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ walletAddress, gpuId }),
+                    });
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'Failed to purchase GPU');
+                    }
+                    showPopup('GPU purchased successfully!');
+                    await fetchGpus();
+                } catch (err) {
+                    setError(err.message);
+                }
+            };
+
+            if (loading) return <div className="flex min-h-screen items-center justify-center text-[#e2e8f0]">Loading...</div>;
+            if (error) return <div className="flex min-h-screen items-center justify-center text-[#f87171]">Error: {error}</div>;
+
+            return (
+                <section className="section-b-space">
+                    <div className="container">
+                        <div className="row">
+                            {/* Sidebar Navigation */}
+                            <div className="col-lg-3 col-md-4 mb-4" data-aos="fade-right" data-aos-duration="1000">
+                                <div className="service-box glass-effect h-100 p-4">
+                                    <div className="service-content">
+                                        <h3 className="text-accent mb-4" style={{ fontWeight: 700 }}>
+                                            <img src="../assets/svg/service-title.svg" alt="effect" className="img-fluid me-2" /> AI Agent Hub
+                                        </h3>
+                                        <ul className="navbar-nav mt-4">
+                                            <li className="nav-item">
+                                                <a className="nav-link d-flex align-items-center text-white" href="/app">
+                                                    <i className="ri-user-line rotate-effect me-2"></i> My Agents
+                                                </a>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className="nav-link d-flex align-items-center text-white" href="/create-agent">
+                                                    <i className="ri-add-circle-line rotate-effect me-2"></i> Create Agent
+                                                </a>
+                                            </li>
+                                            <li className="nav-item active">
+                                                <a className="nav-link d-flex align-items-center text-white" href="/gpu">
+                                                    <i className="ri-cpu-line rotate-effect me-2"></i> GPU
+                                                </a>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className="nav-link d-flex align-items-center text-white" href="/storage">
+                                                    <i className="ri-hard-drive-line rotate-effect me-2"></i> Storage
+                                                </a>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className="nav-link d-flex align-items-center text-white" href="/playground">
+                                                    <i className="ri-gamepad-line rotate-effect me-2"></i> Playground
+                                                </a>
+                                            </li>
+                                            <li className="nav-item mt-4">
+                                                <h5 className="text-white mb-3" style={{ fontWeight: 600 }}>Resources</h5>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className="nav-link d-flex align-items-center text-white" href="/explore">
+                                                    <i className="ri-book-line rotate-effect me-2"></i> Explore (Coming Soon)
+                                                </a>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className="nav-link d-flex align-items-center text-white" href="/how-to-use">
+                                                    <i className="ri-information-line rotate-effect me-2"></i> How to Use
+                                                </a>
+                                            </li>
+                                        </ul>
+                                        <div className="mt-auto text-white text-opacity-75 text-xs">
+                                            AI Agents Platform v1.0
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Main Content */}
+                            <div className="col-lg-9 col-md-8">
+                                <div className="mb-5" data-aos="fade-down" data-aos-duration="1000">
+                                    <h2 className="text-accent" style={{ fontWeight: 900 }}>GPU Management</h2>
+                                    <p className="text-[#94a3b8]">
+                                        Upgrade your AI agents with powerful GPUs to enhance performance.
+                                    </p>
+                                </div>
+
+                                {/* GPU List */}
+                                <div className="glass-effect rounded-xl mb-8" data-aos="fade-up" data-aos-duration="1000">
+                                    <h3 className="text-xl font-semibold text-accent mb-4 px-6 pt-6">Available GPUs</h3>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
+                                        {gpus.map(gpu => (
+                                            <div key={gpu.id} className="gpu-card">
+                                                <img src={gpu.imageUrl || '../assets/images/gpu-placeholder.png'} className="gpu-image" alt={gpu.name} />
+                                                <div className="gpu-details">
+                                                    <h4 className="text-accent">{gpu.name}</h4>
+                                                    <p>{gpu.description}</p>
+                                                    <p><strong>Max Agents:</strong> {gpu.maxAgents}</p>
+                                                    <p><strong>Agents Using:</strong> {gpu.agentCount}</p>
+                                                    <p><strong>Price:</strong> ${gpu.price.toFixed(2)}</p>
+                                                    <div className="mt-4">
+                                                        {gpu.isPurchased ? (
+                                                            <span className="text-accent font-medium">Owned</span>
+                                                        ) : (
+                                                            <button
+                                                                onClick={() => handlePurchase(gpu.id, gpu.price)}
+                                                                className="btn btn-theme"
+                                                            >
+                                                                Purchase
+                                                            </button>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<GPUPage />);
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Swiper Slider JS -->
+    <script src="../assets/js/swiper-bundle.min.js"></script>
+    <script src="../assets/js/custom-slider.js"></script>
+
+    <!-- Custom Cursor -->
+    <script src="../assets/js/custom-cursor.js"></script>
+
+    <!-- AOS Animation -->
+    <script src="../assets/js/aos.js"></script>
+    <script src="../assets/js/custom-aos.js"></script>
+
+    <!-- Iconsax JS -->
+    <script src="../assets/js/iconsax.js"></script>
+
+    <!-- Header Sticky JS -->
+    <script src="../assets/js/header_sticky.js"></script>
+
+    <!-- Theme JS -->
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

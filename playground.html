@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GX3">
+    <meta name="keywords" content="GX3">
+    <meta name="author" content="GX3">
+    <link rel="icon" href="assets/images/icon3.png" type="image/x-icon" />
+    <link rel="shortcut icon" href="../assets/images/logo.png" type="image/x-icon" />
+    <title>GX3 - Playground</title>
+
+    <!-- Google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link id="rtl-link" rel="stylesheet" type="text/css" href="../assets/css/vendors/bootstrap.css">
+
+    <!-- Remixicon CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/remixicon.css">
+
+    <!-- Iconsax CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/iconsax.css" />
+
+    <!-- Animation CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/aos.css">
+
+    <!-- Swiper Slider CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/vendors/swiper-bundle.min.css" />
+
+    <!-- Tailwind CSS for Popup -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" type="text/css" href="../assets/css/style.css">
+
+    <!-- React and Babel -->
+    <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: #e2e8f0;
+            background-image: url(assets/images/home/home-bg.png);
+            background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a, #1e293b);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            min-height: 100vh;
+        }
+        .logo {
+            max-height: 40px;
+            max-width: 40px;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: box-shadow 0.3s ease;
+        }
+        .glass-effect:hover {
+            box-shadow: 0 6px 16px rgba(0, 196, 180, 0.15);
+        }
+        .text-accent {
+            color: #34d399;
+        }
+        .btn-theme {
+            background: #34d399;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(52, 211, 153, 0.2);
+            color: #fff !important;
+        }
+        .btn-theme:hover {
+            background: #2cc088;
+            box-shadow: 0 4px 12px rgba(52, 211, 153, 0.3);
+        }
+        .btn-theme span {
+            color: #fff !important;
+        }
+        .btn-outline-light {
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid #4b5563;
+            background: #2a3447;
+            color: #e2e8f0;
+        }
+        .btn-outline-light:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #e2e8f0;
+        }
+        .nav-link.active {
+            background: rgba(52, 211, 153, 0.1);
+            border-left: 3px solid #34d399;
+            color: #34d399 !important;
+        }
+        .nav-link:hover {
+            color: #34d399 !important;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .navbar-nav .nav-link {
+            color: #e2e8f0 !important;
+            font-weight: 500;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+            color: #34d399 !important;
+            background: rgba(52, 211, 153, 0.1);
+            border-radius: 8px;
+        }
+        .custom-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .custom-popup.show {
+            display: flex;
+        }
+        .popup-content {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            color: #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        .popup-content h4 {
+            color: #34d399;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .popup-content p {
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        .popup-content .btn-theme {
+            margin: 0 auto;
+            display: block;
+            width: 120px;
+        }
+        /* Agent Card Styles */
+        .agent-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .agent-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(52, 211, 153, 0.2);
+            border: 1px solid #34d399;
+        }
+        .agent-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(52, 211, 153, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .agent-card:hover::before {
+            opacity: 1;
+        }
+        /* Chat Area Styles */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        .chat-message {
+            max-width: 70%;
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+        }
+        .chat-message.user {
+            background: #34d399;
+            color: white;
+            margin-left: auto;
+        }
+        .chat-message.agent {
+            background: #2a3447;
+            color: #e2e8f0;
+            margin-right: auto;
+        }
+        .chat-message.system {
+            background: #4a5568;
+            color: #e2e8f0;
+            margin-right: auto;
+            font-style: italic;
+        }
+        .chat-input {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .chat-input input {
+            flex: 1;
+            background: #2a3447;
+            border: 1px solid #4b5563;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            color: #e2e8f0;
+            outline: none;
+        }
+        .chat-input input:focus {
+            border-color: #34d399;
+            box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2);
+        }
+        .chat-input button {
+            margin-left: 0.5rem;
+        }
+        /* Footer Styles */
+        .footer-section {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 60px 0 30px;
+            color: #e2e8f0;
+            margin-top: 60px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        .footer-brand,
+        .footer-links-section {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .footer-logo .logo {
+            max-height: 50px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+        .footer-logo:hover .logo {
+            transform: scale(1.05);
+        }
+        .footer-description {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            line-height: 1.6;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #34d399;
+            margin-bottom: 20px;
+        }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+        .footer-links li a {
+            color: #e2e8f0;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links li a:hover {
+            color: #34d399;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .social-links img {
+            width: 28px;
+            height: 28px;
+            filter: invert(92%) sepia(12%) saturate(203%) hue-rotate(174deg) brightness(103%) contrast(92%);
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+        .social-links img:hover {
+            filter: invert(71%) sepia(47%) saturate(1352%) hue-rotate(128deg) brightness(95%) contrast(91%);
+            transform: scale(1.1);
+        }
+        .footer-copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+        .footer-copyright p {
+            margin: 0;
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .footer-section {
+                padding: 40px 0 20px;
+            }
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+            .footer-brand,
+            .footer-links-section {
+                text-align: center;
+            }
+            .footer-description {
+                max-width: 100%;
+            }
+            .footer-links {
+                align-items: center;
+            }
+            .social-links {
+                justify-content: center;
+            }
+            .navbar-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        @media (max-width: 576px) {
+            .footer-logo .logo {
+                max-height: 40px;
+            }
+            .footer-title {
+                font-size: 1.1rem;
+            }
+            .footer-links li a {
+                font-size: 0.9rem;
+            }
+            .social-links img {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Popup HTML for Notifications -->
+    <div class="custom-popup" id="customPopup">
+        <div class="popup-content">
+            <h4>Notification</h4>
+            <p id="popupMessage"></p>
+            <button class="btn btn-theme" onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <!-- Header Start -->
+    <header class="glass-effect mb-4 py-3">
+        <button class="navbar-toggler d-xl-none d-inline navbar-menu-button" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#primaryMenu">
+            <span class="navbar-toggler-icon">
+                <i class="iconsax" data-icon="text-align-justify"></i>
+            </span>
+        </button>
+        <a href="index.html">
+            <img src="../assets/images/icon3.png" class="img-fluid logo" alt="logo">
+        </a>
+        <nav class="header-nav-middle">
+            <div class="main-nav navbar navbar-expand-xl navbar-light navbar-sticky">
+                <div class="offcanvas offcanvas-collapse order-xl-2" id="primaryMenu">
+                    <div class="offcanvas-header navbar-shadow">
+                        <h5 class="mb-0">Back</h5>
+                        <button class="btn-close lead" type="button" data-bs-dismiss="offcanvas"
+                            aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html">Home</a>
+                            </li>
+                            <li class="nav-item active">
+                                <a class="nav-link" href="/app">App</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="javascript:void(0)"
+                                    data-bs-toggle="dropdown">Documentation</a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item" href="404.html">404</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="login.html">Login</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="service.html">Tokenomics</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div id="wallet-connect-header"></div>
+    </header>
+    <!-- Header End -->
+
+    <!-- Main Content -->
+    <div id="root"></div>
+
+    <!-- Footer Section Start -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Brand Section -->
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <img src="../assets/images/icon3.png" class="img-fluid logo" alt="GX3 Logo">
+                    </a>
+                    <p class="footer-description">
+                        GX3 - Empowering AI innovation with cutting-edge agent management.
+                    </p>
+                    <ul class="social-links">
+                        <li>
+                            <a href="https://t.me/megabot" aria-label="Telegram">
+                                <img src="../assets/svg/social/telegram.svg" class="img-fluid" alt="Telegram">
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://twitter.com/gx3" aria-label="Twitter">
+                                <img src="../assets/svg/social/twitter.svg" class="img-fluid" alt="Twitter">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="footer-links-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="/app">Dashboard</a></li>
+                        <li><a href="404.html">Documentation</a></li>
+                        <li><a href="/how-to-use">How to Use</a></li>
+                        <li><a href="/explore">Explore (Coming Soon)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer-copyright">
+                <p>© 2025 GX3. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Section End -->
+
+    <!-- Tap To Top Button Start -->
+    <div class="tap-to-top-box hide">
+        <button class="tap-to-top-button"><i class="iconsax" data-icon="chevron-up"></i></button>
+    </div>
+    <!-- Tap To Top Button End -->
+
+    <!-- Custom Cursor Start -->
+    <div id="cursor"></div>
+    <div id="cursor-border"></div>
+    <!-- Custom Cursor End -->
+
+    <!-- JavaScript -->
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // Function to show custom notification popup
+        const showPopup = (message) => {
+            const popup = document.getElementById('customPopup');
+            const popupMessage = document.getElementById('popupMessage');
+            popupMessage.textContent = message;
+            popup.classList.add('show');
+        };
+
+        // Function to close custom notification popup
+        window.closePopup = () => {
+            const popup = document.getElementById('customPopup');
+            popup.classList.remove('show');
+        };
+
+        // Wallet Connection Component
+        const WalletConnect = ({ setRedirect }) => {
+            const [walletAddress, setWalletAddress] = useState(localStorage.getItem('walletAddress') || '');
+
+            const disconnectWallet = () => {
+                setWalletAddress('');
+                localStorage.removeItem('walletAddress');
+                setRedirect(true);
+            };
+
+            const shortenAddress = (address) => {
+                if (!address) return '';
+                return `${address.slice(0, 6)}...${address.slice(-4)}`;
+            };
+
+            useEffect(() => {
+                if (window.ethereum) {
+                    window.ethereum.on('accountsChanged', (accounts) => {
+                        if (accounts.length > 0) {
+                            setWalletAddress(accounts[0]);
+                            localStorage.setItem('walletAddress', accounts[0]);
+                        } else {
+                            disconnectWallet();
+                        }
+                    });
+                }
+            }, []);
+
+            return (
+                <div className="d-sm-inline-block d-none">
+                    {walletAddress ? (
+                        <div className="d-flex align-items-center">
+                            <span className="text-white me-2">{shortenAddress(walletAddress)}</span>
+                            <a onClick={disconnectWallet} data-cursor="pointer" className="btn btn-theme">
+                                <span>Disconnect</span>
+                            </a>
+                        </div>
+                    ) : (
+                        <a data-cursor="pointer" href="login.html" className="btn btn-theme">
+                            <span>Connect Wallet</span>
+                        </a>
+                    )}
+                </div>
+            );
+        };
+
+        // Render WalletConnect in Header
+        const walletRoot = ReactDOM.createRoot(document.getElementById('wallet-connect-header'));
+        walletRoot.render(<WalletConnect setRedirect={(value) => window.location.href = '/connect-wallet'} />);
+
+        const Playground = () => {
+            const [agents, setAgents] = useState([]);
+            const [selectedAgent, setSelectedAgent] = useState(null);
+            const [messages, setMessages] = useState([]);
+            const [inputText, setInputText] = useState('');
+            const [loading, setLoading] = useState(true);
+            const [error, setError] = useState(null);
+            const [redirect, setRedirect] = useState(false);
+            const [fileMetadata, setFileMetadata] = useState([]);
+            const [conversationId, setConversationId] = useState(null);
+            const walletAddress = localStorage.getItem('walletAddress') || '';
+            const messagesEndRef = useRef(null);
+
+            useEffect(() => {
+                if (!walletAddress) {
+                    setRedirect(true);
+                    return;
+                }
+                fetchAgents();
+            }, []);
+
+            useEffect(() => {
+                if (redirect) {
+                    window.location.href = '/connect-wallet';
+                }
+            }, [redirect]);
+
+            useEffect(() => {
+                // Scroll to the bottom of the chat when messages change
+                messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+            }, [messages]);
+
+            const fetchAgents = async () => {
+                try {
+                    setLoading(true);
+                    const response = await fetch(`/api/agents?walletAddress=${walletAddress}`);
+                    if (!response.ok) throw new Error('Failed to fetch agents');
+                    const data = await response.json();
+                    setAgents(data);
+                } catch (err) {
+                    setError(err.message);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const fetchFilesForStorage = async (storageId) => {
+                try {
+                    const response = await fetch(`/api/storages/${storageId}/files?walletAddress=${walletAddress}`);
+                    if (!response.ok) throw new Error('Failed to fetch files for storage');
+                    const files = await response.json();
+                    const fileSummaries = [];
+                    for (const file of files) {
+                        const contentResponse = await fetch(`/api/files/${file.id}/read?walletAddress=${walletAddress}`);
+                        if (!contentResponse.ok) throw new Error('Failed to read file content');
+                        const contentData = await contentResponse.json();
+                        fileSummaries.push({
+                            id: file.id,
+                            filename: file.filename,
+                            summary: contentData.summary,
+                        });
+                    }
+                    return fileSummaries;
+                } catch (err) {
+                    console.error(`Error fetching files for storage ${storageId}:`, err.message);
+                    return [];
+                }
+            };
+
+            const fetchFileContent = async (fileId) => {
+                try {
+                    const response = await fetch(`/api/files/${fileId}/read?walletAddress=${walletAddress}`);
+                    if (!response.ok) throw new Error('Failed to read file content');
+                    const data = await response.json();
+                    return data.content;
+                } catch (err) {
+                    console.error(`Error fetching file content for file ${fileId}:`, err.message);
+                    return null;
+                }
+            };
+
+            const startNewConversation = async (agent) => {
+                try {
+                    const response = await fetch('/api/conversations', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ agentId: agent.id, walletAddress }),
+                    });
+                    if (!response.ok) throw new Error('Failed to start a new conversation');
+                    const data = await response.json();
+                    setConversationId(data.conversationId);
+                    await initializeChatWithFiles(data.conversationId, agent);
+                } catch (err) {
+                    setError(err.message);
+                }
+            };
+
+            const saveMessage = async (role, content) => {
+                if (!conversationId) return;
+                try {
+                    const response = await fetch(`/api/conversations/${conversationId}/messages`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ role, content }),
+                    });
+                    if (!response.ok) throw new Error('Failed to save message');
+                } catch (err) {
+                    console.error('Error saving message:', err.message);
+                }
+            };
+
+            const initializeChatWithFiles = async (convId, agent) => {
+                try {
+                    const attachedStorages = agent.databases ? JSON.parse(agent.databases) : [];
+                    let allFileSummaries = [];
+                    for (const storageId of attachedStorages) {
+                        const fileSummaries = await fetchFilesForStorage(storageId);
+                        allFileSummaries = allFileSummaries.concat(fileSummaries);
+                    }
+                    setFileMetadata(allFileSummaries);
+
+                    let systemMessageContent = `You are ${agent.name}, an AI agent with the following purpose: ${agent.agentDescription || 'Assist the user.'}`;
+                    if (allFileSummaries.length > 0) {
+                        systemMessageContent += '\n\nThe following file summaries are available for reference:\n';
+                        allFileSummaries.forEach(file => {
+                            systemMessageContent += `File: ${file.filename}\nSummary: ${file.summary}\n\n`;
+                        });
+                        systemMessageContent += 'If you need the full content of a file to answer a query, respond with "FETCH_FILE: <filename>" (e.g., "FETCH_FILE: blockchain.txt"), and the system will provide the content in the next message.';
+                    } else {
+                        systemMessageContent += '\n\nNo files are attached to this agent.';
+                    }
+
+                    const initialMessages = [{ role: 'system', content: systemMessageContent }];
+                    setMessages(initialMessages);
+
+                    await saveMessage('system', systemMessageContent);
+
+                    if (agent.agentQuery) {
+                        await sendInitialMessage(agent.agentQuery, systemMessageContent);
+                    }
+                } catch (err) {
+                    setError(err.message);
+                }
+            };
+
+            const mapMessagesForOpenAI = (msgs) => {
+                return msgs.map(msg => ({
+                    ...msg,
+                    role: msg.role === 'agent' ? 'assistant' : msg.role,
+                }));
+            };
+
+            const sendInitialMessage = async (initialQuery, systemMessageContent) => {
+                const initialMessages = [
+                    { role: 'system', content: systemMessageContent },
+                    { role: 'user', content: initialQuery },
+                ];
+
+                await saveMessage('user', initialQuery);
+
+                try {
+                    const response = await fetch('/api/openai/chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ messages: initialMessages }),
+                    });
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'Failed to get response from agent');
+                    }
+                    const data = await response.json();
+                    const agentResponse = data.choices[0].message.content;
+
+                    await saveMessage('agent', agentResponse);
+
+                    const fetchFileMatch = agentResponse.match(/FETCH_FILE: (.+)/);
+                    if (fetchFileMatch) {
+                        await handleFileFetch(fetchFileMatch[1], initialMessages);
+                    } else {
+                        setMessages([
+                            { role: 'system', content: systemMessageContent },
+                            { role: 'user', content: initialQuery },
+                            { role: 'agent', content: agentResponse },
+                        ]);
+                    }
+                } catch (err) {
+                    setError(err.message);
+                }
+            };
+
+            const handleSendMessage = async () => {
+                if (!inputText.trim()) return;
+
+                const newMessages = [...messages, { role: 'user', content: inputText }];
+                setMessages(newMessages);
+                setInputText('');
+
+                await saveMessage('user', inputText);
+
+                const messagesToSend = [
+                    messages[0],
+                    ...newMessages.slice(-10),
+                ];
+
+                const messagesForOpenAI = mapMessagesForOpenAI(messagesToSend);
+
+                try {
+                    const response = await fetch('/api/openai/chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ messages: messagesForOpenAI }),
+                    });
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'Failed to get response from agent');
+                    }
+                    const data = await response.json();
+                    const agentResponse = data.choices[0].message.content;
+
+                    await saveMessage('agent', agentResponse);
+
+                    const fetchFileMatch = agentResponse.match(/FETCH_FILE: (.+)/);
+                    if (fetchFileMatch) {
+                        await handleFileFetch(fetchFileMatch[1], newMessages);
+                    } else {
+                        setMessages([...newMessages, { role: 'agent', content: agentResponse }]);
+                    }
+                } catch (err) {
+                    setError(err.message);
+                }
+            };
+
+            const handleFileFetch = async (filename, currentMessages) => {
+                const file = fileMetadata.find(f => f.filename === filename);
+                if (!file) {
+                    setMessages([
+                        ...currentMessages,
+                        { role: 'agent', content: `Error: File "${filename}" not found.` },
+                    ]);
+                    await saveMessage('agent', `Error: File "${filename}" not found.`);
+                    return;
+                }
+
+                const fileContent = await fetchFileContent(file.id);
+                if (!fileContent) {
+                    setMessages([
+                        ...currentMessages,
+                        { role: 'agent', content: `Error: Could not fetch content for file "${filename}".` },
+                    ]);
+                    await saveMessage('agent', `Error: Could not fetch content for file "${filename}".`);
+                    return;
+                }
+
+                const updatedMessages = [
+                    ...currentMessages,
+                    { role: 'system', content: `Content of file "${filename}":\n${fileContent}` },
+                ];
+
+                await saveMessage('system', `Content of file "${filename}":\n${fileContent}`);
+
+                const messagesToSend = [
+                    messages[0],
+                    ...updatedMessages.slice(-11),
+                ];
+
+                const messagesForOpenAI = mapMessagesForOpenAI(messagesToSend);
+
+                try {
+                    const response = await fetch('/api/openai/chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ messages: messagesForOpenAI }),
+                    });
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'Failed to get response from agent');
+                    }
+                    const data = await response.json();
+                    const agentResponse = data.choices[0].message.content;
+
+                    await saveMessage('agent', agentResponse);
+
+                    const fetchFileMatch = agentResponse.match(/FETCH_FILE: (.+)/);
+                    if (fetchFileMatch) {
+                        await handleFileFetch(fetchFileMatch[1], updatedMessages);
+                    } else {
+                        setMessages([...updatedMessages, { role: 'agent', content: agentResponse }]);
+                    }
+                } catch (err) {
+                    setError(err.message);
+                }
+            };
+
+            const handleKeyPress = (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSendMessage();
+                }
+            };
+
+            const handleAgentSelect = (agent) => {
+                setSelectedAgent(agent);
+                setMessages([]);
+                setConversationId(null);
+                setFileMetadata([]);
+                startNewConversation(agent);
+            };
+
+            if (loading) return <div className="flex min-h-screen items-center justify-center text-[#e2e8f0]">Loading...</div>;
+            if (error) return <div className="flex min-h-screen items-center justify-center text-[#f87171]">Error: {error}</div>;
+
+            return (
+                <section className="section-b-space">
+                    <div className="container">
+                        <div className="row">
+                            {/* Sidebar Navigation */}
+                            <div className="col-lg-3 col-md-4 mb-4" data-aos="fade-right" data-aos-duration="1000">
+                                <div className="service-box glass-effect h-100 p-4">
+                                    <div className="service-content">
+                                        <h3 className="text-accent mb-4" style={{ fontWeight: 700 }}>
+                                            <img src="../assets/svg/service-title.svg" alt="effect" className="img-fluid me-2" /> AI Agent Hub
+                                        </h3>
+                                        <ul className="navbar-nav mt-4">
+                                            <li className="nav-item">
+                                                <a className="nav-link d-flex align-items-center text-white" href="/app">
+                                                    <i className="ri-user-line rotate-effect me-2"></i> My Agents
+                                                </a>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className="nav-link d-flex align-items-center text-white" href="/create-agent">
+                                                    <i className="ri-add-circle-line rotate-effect me-2"></i> Create Agent
+                                                </a>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className="nav-link d-flex align-items-center text-white" href="/gpu">
+                                                    <i className="ri-cpu-line rotate-effect me-2"></i> GPU
+                                                </a>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className="nav-link d-flex align-items-center text-white" href="/storage">
+                                                    <i className="ri-hard-drive-line rotate-effect me-2"></i> Storage
+                                                </a>
+                                            </li>
+                                            <li className="nav-item active">
+                                                <a className="nav-link d-flex align-items-center text-white" href="/playground">
+                                                    <i className="ri-gamepad-line rotate-effect me-2"></i> Playground
+                                                </a>
+                                            </li>
+                                            <li className="nav-item mt-4">
+                                                <h5 className="text-white mb-3" style={{ fontWeight: 600 }}>Resources</h5>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className="nav-link d-flex align-items-center text-white" href="/explore">
+                                                    <i className="ri-book-line rotate-effect me-2"></i> Explore (Coming Soon)
+                                                </a>
+                                            </li>
+                                            <li className="nav-item">
+                                                <a className="nav-link d-flex align-items-center text-white" href="/how-to-use">
+                                                    <i className="ri-information-line rotate-effect me-2"></i> How to Use
+                                                </a>
+                                            </li>
+                                        </ul>
+                                        <div className="mt-auto text-white text-opacity-75 text-xs">
+                                            AI Agents Platform v1.0
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Main Content */}
+                            <div className="col-lg-9 col-md-8">
+                                <div className="mb-5" data-aos="fade-down" data-aos-duration="1000">
+                                    <h2 className="text-accent" style={{ fontWeight: 900 }}>Playground</h2>
+                                    <p className="text-[#94a3b8]">
+                                        Chat with your AI agents in real-time. Select an agent to start a conversation.
+                                    </p>
+                                </div>
+
+                                <div className="flex flex-1">
+                                    {/* Agent List */}
+                                    <div className="w-1/4 p-4" data-aos="fade-up" data-aos-duration="1000">
+                                        <h3 className="text-xl font-semibold text-accent mb-4">Your Agents</h3>
+                                        {agents.length === 0 ? (
+                                            <p className="text-[#94a3b8]">No agents found. Create one to start chatting!</p>
+                                        ) : (
+                                            <div className="space-y-4">
+                                                {agents.map(agent => (
+                                                    <button
+                                                        key={agent.id}
+                                                        onClick={() => handleAgentSelect(agent)}
+                                                        className={`agent-card w-full text-left transition ${
+                                                            selectedAgent?.id === agent.id ? 'border-[#34d399] shadow-lg' : ''
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center space-x-3">
+                                                            <span className="text-2xl">🤖</span>
+                                                            <div>
+                                                                <h4 className="text-[#e2e8f0] font-medium">{agent.name}</h4>
+                                                                <p className="text-[#94a3b8] text-sm">{agent.agentDescription || 'No description'}</p>
+                                                            </div>
+                                                        </div>
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    {/* Chat Interface */}
+                                    <div className="flex-1 flex flex-col glass-effect rounded-xl p-4 ml-4" data-aos="fade-up" data-aos-duration="1000">
+                                        {selectedAgent ? (
+                                            <>
+                                                <div className="p-4 border-b border-[#4b5563]">
+                                                    <h2 className="text-2xl font-semibold text-accent">{selectedAgent.name}</h2>
+                                                    <p className="text-[#94a3b8] mt-1">{selectedAgent.agentDescription || 'No description provided.'}</p>
+                                                </div>
+                                                <div className="chat-container flex-1">
+                                                    <div className="chat-messages">
+                                                        {messages.slice(1).map((message, index) => (
+                                                            <div
+                                                                key={index}
+                                                                className={`chat-message ${message.role === 'user' ? 'user' : message.role === 'agent' ? 'agent' : 'system'}`}
+                                                            >
+                                                                {message.content}
+                                                            </div>
+                                                        ))}
+                                                        <div ref={messagesEndRef} />
+                                                    </div>
+                                                    <div className="chat-input">
+                                                        <input
+                                                            type="text"
+                                                            value={inputText}
+                                                            onChange={(e) => setInputText(e.target.value)}
+                                                            onKeyPress={handleKeyPress}
+                                                            placeholder="Type your message..."
+                                                        />
+                                                        <button className="btn btn-theme" onClick={handleSendMessage}>Send</button>
+                                                    </div>
+                                                </div>
+                                            </>
+                                        ) : (
+                                            <div className="flex-1 flex items-center justify-center">
+                                                <p className="text-[#94a3b8]">Select an agent to start chatting!</p>
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<Playground />);
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Swiper Slider JS -->
+    <script src="../assets/js/swiper-bundle.min.js"></script>
+    <script src="../assets/js/custom-slider.js"></script>
+
+    <!-- Custom Cursor -->
+    <script src="../assets/js/custom-cursor.js"></script>
+
+    <!-- AOS Animation -->
+    <script src="../assets/js/aos.js"></script>
+    <script src="../assets/js/custom-aos.js"></script>
+
+    <!-- Iconsax JS -->
+    <script src="../assets/js/iconsax.js"></script>
+
+    <!-- Header Sticky JS -->
+    <script src="../assets/js/header_sticky.js"></script>
+
+    <!-- Theme JS -->
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

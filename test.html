@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GX3.AI Decentralized Compute Dashboard</title>
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.min.js"></script>
+    <!-- Web3.js for blockchain integration -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@4.13.0/dist/web3.min.js"></script>
+    <!-- Chart.js Sankey plugin for token flow -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-sankey@0.2.1/dist/chartjs-chart-sankey.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+            display: flex;
+        }
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: #0f3460;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 20px;
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        .sidebar.hidden {
+            transform: translateX(-250px);
+        }
+        .sidebar h2 {
+            color: #00d4ff;
+            font-size: 1.5em;
+            margin: 0 0 20px;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar li {
+            margin: 10px 0;
+        }
+        .sidebar a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 1.1em;
+            display: block;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        .sidebar a:hover {
+            background: #00d4ff;
+            color: #16213e;
+        }
+        .sidebar .user-info {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #2c3e50;
+        }
+        .sidebar .user-info p {
+            margin: 5px 0;
+        }
+        .sidebar button {
+            width: 100%;
+            padding: 10px;
+            background: #e94560;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .sidebar button:hover {
+            background: #ff6b81;
+        }
+        .toggle-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #00d4ff;
+            color: #16213e;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+            z-index: 1001;
+        }
+        /* Dashboard Styles */
+        .dashboard {
+            margin-left: 270px;
+            padding: 20px;
+            max-width: 1200px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            color: #00d4ff;
+            margin-bottom: 30px;
+        }
+        .section {
+            background: #16213e;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        .section h2 {
+            color: #00d4ff;
+            font-size: 1.5em;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .card {
+            background: #0f3460;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        canvas {
+            max-width: 100%;
+            background: #0f3460;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: #0f3460;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #2c3e50;
+            text-align: left;
+        }
+        th {
+            background: #00d4ff;
+            color: #16213e;
+        }
+        .alert {
+            background: #e94560;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .filter {
+            margin-bottom: 15px;
+        }
+        select, button {
+            padding: 8px;
+            border-radius: 5px;
+            background: #0f3460;
+            color: #e0e0e0;
+            border: 1px solid #00d4ff;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #00d4ff;
+            color: #16213e;
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-250px);
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .toggle-btn {
+                display: block;
+            }
+            .dashboard {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <button class="toggle-btn" onclick="toggleSidebar()">☰ Menu</button>
+    <div class="sidebar" id="sidebar">
+        <h2>GX3.AI Dashboard</h2>
+        <ul>
+            <li><a href="#overview" onclick="scrollToSection('overview')">Overview</a></li>
+            <li><a href="#marketplace" onclick="scrollToSection('marketplace')">Resource Marketplace</a></li>
+            <li><a href="#agents" onclick="scrollToSection('agents')">AI Agent Activity</a></li>
+            <li><a href="#blockchain" onclick="scrollToSection('blockchain')">Blockchain Transactions</a></li>
+            <li><a href="#tasks" onclick="scrollToSection('tasks')">Task Management</a></li>
+            <li><a href="#optimization" onclick="scrollToSection('optimization')">Optimization & Mining</a></li>
+            <li><a href="#security" onclick="scrollToSection('security')">Security & Alerts</a></li>
+        </ul>
+        <div class="user-info">
+            <p>User: <span id="user-name">John Doe</span></p>
+            <p>Role: <span id="user-role">Provider</span></p>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard">
+        <h1>GX3.AI Decentralized Compute Dashboard</h1>
+
+        <!-- Overview Section -->
+        <div class="section" id="overview">
+            <h2>Platform Overview</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Active GPUs</h3>
+                    <p id="active-gpus">500</p>
+                </div>
+                <div class="card">
+                    <h3>Token Transactions</h3>
+                    <p id="token-transactions">150</p>
+                </div>
+                <div class="card">
+                    <h3>Network Health</h3>
+                    <p id="network-health">Operational</p>
+                </div>
+            </div>
+            <canvas id="gpuPieChart"></canvas>
+        </div>
+
+        <!-- Resource Marketplace -->
+        <div class="section" id="marketplace">
+            <h2>Resource Marketplace</h2>
+            <div class="filter">
+                <label>Filter by Status: </label>
+                <select id="status-filter">
+                    <option value="all">All</option>
+                    <option value="active">Active</option>
+                    <option value="idle">Idle</option>
+                    <option value="mining">Mining</option>
+                </select>
+            </div>
+            <table id="resource-table">
+                <thead>
+                    <tr>
+                        <th>GPU/CPU</th>
+                        <th>Specs</th>
+                        <th>Status</th>
+                        <th>Price ($GX3/hour)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>NVIDIA RTX 4090</td>
+                        <td>24GB VRAM, 2.5 TFLOPS</td>
+                        <td>Active</td>
+                        <td>0.05</td>
+                    </tr>
+                    <tr>
+                        <td>AMD Ryzen 9</td>
+                        <td>16 cores, 32 threads</td>
+                        <td>Idle</td>
+                        <td>0.03</td>
+                    </tr>
+                    <tr>
+                        <td>NVIDIA A100</td>
+                        <td>40GB VRAM, 9.7 TFLOPS</td>
+                        <td>Mining</td>
+                        <td>0.08</td>
+                    </tr>
+                </tbody>
+            </table>
+            <canvas id="utilizationChart"></canvas>
+        </div>
+
+        <!-- AI Agent Activity -->
+        <div class="section" id="agents">
+            <h2>AI Agent Activity</h2>
+            <div class="filter">
+                <label>Time Range: </label>
+                <select id="agent-time-filter">
+                    <option value="1h">Last 1 Hour</option>
+                    <option value="24h">Last 24 Hours</option>
+                    <option value="7d">Last 7 Days</option>
+                </select>
+            </div>
+            <canvas id="agentBarChart"></canvas>
+        </div>
+
+        <!-- Blockchain Transactions -->
+        <div class="section" id="blockchain">
+            <h2>Blockchain Transactions</h2>
+            <p>Latest Block Number: <span id="block-number">Loading...</span></p>
+            <button onclick="exportTransactions()">Export Transactions (CSV)</button>
+            <canvas id="tokenFlowChart"></canvas>
+        </div>
+
+        <!-- Task Management -->
+        <div class="section" id="tasks">
+            <h2>Task Management</h2>
+            <canvas id="taskGanttChart"></canvas>
+        </div>
+
+        <!-- Optimization and Mining -->
+        <div class="section" id="optimization">
+            <h2>Optimization & Mining</h2>
+            <canvas id="miningPieChart"></canvas>
+        </div>
+
+        <!-- Security and Alerts -->
+        <div class="section" id="security">
+            <h2>Security & Alerts</h2>
+            <div id="alerts">
+                <div class="alert">Alert: GPU offline at 02:35 AM, investigating.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data (replace with real API/blockchain data)
+        const gpuData = {
+            labels: ['Active GPUs', 'Inactive GPUs'],
+            datasets: [{ data: [500, 500], backgroundColor: ['#00d4ff', '#e0e0e0'] }]
+        };
+        const utilizationData = {
+            labels: ['01:00', '02:00', '03:00'],
+            datasets: [{ label: 'GPU Utilization (%)', data: [65, 75, 70], borderColor: '#00d4ff', backgroundColor: '#00d4ff33', fill: true }]
+        };
+        const agentData = {
+            labels: ['Discovery', 'Pricing', 'Allocation', 'Monitoring'],
+            datasets: [{ label: 'Tasks Handled', data: [100, 80, 120, 90], backgroundColor: '#00ffaa' }]
+        };
+        const tokenFlowData = {
+            datasets: [{
+                data: [
+                    { from: 'Renters', to: 'Smart Contracts', flow: 100 },
+                    { from: 'Smart Contracts', to: 'Providers', flow: 90 },
+                    { from: 'Providers', to: 'Mining', flow: 10 }
+                ],
+                color: '#e94560'
+            }]
+        };
+        const taskData = {
+            labels: ['TASK-001', 'TASK-002'],
+            datasets: [{
+                label: 'Tasks',
+                data: [
+                    { x: ['2025-05-24 01:00', '2025-05-24 05:00'], y: 'TASK-001' },
+                    { x: ['2025-05-24 02:00', '2025-05-24 03:00'], y: 'TASK-002' }
+                ],
+                backgroundColor: ['#00d4ff', '#00ffaa']
+            }]
+        };
+        const miningData = {
+            labels: ['Compute Tasks', 'Mining'],
+            datasets: [{ data: [60, 40], backgroundColor: ['#00d4ff', '#f1c40f'] }]
+        };
+
+        // Chart.js visualizations
+        const gpuChart = new Chart(document.getElementById('gpuPieChart'), {
+            type: 'pie',
+            data: gpuData,
+            options: { plugins: { title: { display: true, text: 'GPU Availability', color: '#e0e0e0' } } }
+        });
+        const utilizationChart = new Chart(document.getElementById('utilizationChart'), {
+            type: 'line',
+            data: utilizationData,
+            options: { plugins: { title: { display: true, text: 'GPU Utilization Over Time', color: '#e0e0e0' } } }
+        });
+        const agentChart = new Chart(document.getElementById('agentBarChart'), {
+            type: 'bar',
+            data: agentData,
+            options: { plugins: { title: { display: true, text: 'AI Agent Tasks', color: '#e0e0e0' } } }
+        });
+        const tokenFlowChart = new Chart(document.getElementById('tokenFlowChart'), {
+            type: 'sankey',
+            data: tokenFlowData,
+            options: { plugins: { title: { display: true, text: 'Token Flow', color: '#e0e0e0' } } }
+        });
+        const taskGanttChart = new Chart(document.getElementById('taskGanttChart'), {
+            type: 'bar',
+            data: taskData,
+            options: {
+                indexAxis: 'y',
+                plugins: { title: { display: true, text: 'Task Timelines', color: '#e0e0e0' } },
+                scales: { x: { type: 'time', time: { unit: 'hour' } } }
+            }
+        });
+        const miningChart = new Chart(document.getElementById('miningPieChart'), {
+            type: 'pie',
+            data: miningData,
+            options: { plugins: { title: { display: true, text: 'Compute vs. Mining', color: '#e0e0e0' } } }
+        });
+
+        // Blockchain integration with Web3.js
+        async function fetchBlockNumber() {
+            try {
+                const web3 = new Web3('https://mainnet.infura.io/v3/YOUR_INFURA_KEY');
+                const blockNumber = await web3.eth.getBlockNumber();
+                document.getElementById('block-number').textContent = blockNumber;
+            } catch (error) {
+                document.getElementById('block-number').textContent = 'Error fetching block';
+                addAlert('Blockchain connection failed: ' + error.message);
+            }
+        }
+        fetchBlockNumber();
+
+        // Mock real-time data updates
+        function updateDashboard() {
+            const newGpuCount = Math.floor(Math.random() * 100 + 400);
+            document.getElementById('active-gpus').textContent = newGpuCount;
+            gpuChart.data.datasets[0].data = [newGpuCount, 1000 - newGpuCount];
+            gpuChart.update();
+
+            const newTransactions = Math.floor(Math.random() * 50 + 100);
+            document.getElementById('token-transactions').textContent = newTransactions;
+        }
+        setInterval(updateDashboard, 10000);
+
+        // Filter resources by status
+        document.getElementById('status-filter').addEventListener('change', (e) => {
+            const status = e.target.value;
+            const rows = document.querySelectorAll('#resource-table tbody tr');
+            rows.forEach(row => {
+                const rowStatus = row.cells[2].textContent.toLowerCase();
+                row.style.display = (status === 'all' || rowStatus === status) ? '' : 'none';
+            });
+        });
+
+        // Filter agent data by time range
+        document.getElementById('agent-time-filter').addEventListener('change', (e) => {
+            const timeRange = e.target.value;
+            const newData = timeRange === '1h' ? [100, 80, 120, 90] :
+                           timeRange === '24h' ? [500, 400, 600, 450] : [2000, 1600, 2400, 1800];
+            agentChart.data.datasets[0].data = newData;
+            agentChart.update();
+        });
+
+        // Export transactions as CSV
+        function exportTransactions() {
+            const transactions = [
+                { id: 'TX-001', amount: '100 $GX3', from: 'Renter', to: 'Provider', timestamp: '2025-05-24 02:30' },
+                { id: 'TX-002', amount: '50 $GX3', from: 'Renter', to: 'Smart Contract', timestamp: '2025-05-24 02:35' }
+            ];
+            const csv = 'ID,Amount,From,To,Timestamp\n' + transactions.map(t => `${t.id},${t.amount},${t.from},${t.to},${t.timestamp}`).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'transactions.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Add alert
+        function addAlert(message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert';
+            alertDiv.textContent = message;
+            document.getElementById('alerts').appendChild(alertDiv);
+        }
+
+        // Sidebar toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+            sidebar.classList.toggle('hidden');
+        }
+
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+            if (window.innerWidth <= 768) {
+                toggleSidebar(); // Close sidebar on mobile after clicking
+            }
+        }
+
+        // Mock logout function
+        function logout() {
+            alert('Logged out successfully');
+            // Implement actual logout logic (e.g., clear session, redirect)
+        }
+    </script>
+</body>
+</html>
